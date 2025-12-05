@@ -1,15 +1,45 @@
-import { Outlet } from "react-router-dom/dist"
-import ScrollToTop from "../components/ScrollToTop"
-import { Navbar } from "../components/Navbar"
-import { Footer } from "../components/Footer"
+import React, { useState, useEffect } from 'react';
+import { Outlet, Link, useNavigate } from 'react-router-dom';
 
-// Base component that maintains the navbar and footer throughout the page and the scroll to top functionality.
 export const Layout = () => {
+    const navigate = useNavigate();
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+    useEffect(() => {
+        const token = sessionStorage.getItem('token');
+        setIsLoggedIn(!!token);
+    }, []);
+
+    const handleLogout = () => {
+        sessionStorage.removeItem('token');
+        setIsLoggedIn(false);
+        navigate('/login');
+    };
+
     return (
-        <ScrollToTop>
-            <Navbar />
+        <div>
+            <nav style={{ padding: '10px 20px', backgroundColor: '#333', color: 'white', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                    <Link to="/" style={{ color: 'white', textDecoration: 'none', marginRight: '15px' }}>Home</Link>
+                    {isLoggedIn && <Link to="/private" style={{ color: 'white', textDecoration: 'none', marginRight: '15px' }}>Privado</Link>}
+                </div>
+                <div>
+                    {!isLoggedIn ? (
+                        <>
+                            <Link to="/login" style={{ color: 'white', textDecoration: 'none', marginRight: '15px' }}>Iniciar Sesión</Link>
+                            <Link to="/signup" style={{ color: 'white', textDecoration: 'none' }}>Registrarse</Link>
+                        </>
+                    ) : (
+                        <button onClick={handleLogout} style={{ padding: '5px 10px', cursor: 'pointer' }}>
+                            Cerrar Sesión
+                        </button>
+                    )}
+                </div>
+            </nav>
+            <hr />
+            <main style={{ padding: '20px' }}>
                 <Outlet />
-            <Footer />
-        </ScrollToTop>
-    )
-}
+            </main>
+        </div>
+    );
+};

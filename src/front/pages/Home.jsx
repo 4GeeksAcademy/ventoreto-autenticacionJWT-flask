@@ -1,52 +1,20 @@
-import React, { useEffect } from "react"
-import rigoImageUrl from "../assets/img/rigo-baby.jpg";
-import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
+import React from 'react';
+import { Link } from 'react-router-dom';
 
 export const Home = () => {
-
-	const { store, dispatch } = useGlobalReducer()
-
-	const loadMessage = async () => {
-		try {
-			const backendUrl = import.meta.env.VITE_BACKEND_URL
-
-			if (!backendUrl) throw new Error("VITE_BACKEND_URL is not defined in .env file")
-
-			const response = await fetch(backendUrl + "/api/hello")
-			const data = await response.json()
-
-			if (response.ok) dispatch({ type: "set_hello", payload: data.message })
-
-			return data
-
-		} catch (error) {
-			if (error.message) throw new Error(
-				`Could not fetch the message from the backend.
-				Please check if the backend is running and the backend port is public.`
-			);
-		}
-
-	}
-
-	useEffect(() => {
-		loadMessage()
-	}, [])
-
 	return (
-		<div className="text-center mt-5">
-			<h1 className="display-4">Hello Rigo!!</h1>
-			<p className="lead">
-				<img src={rigoImageUrl} className="img-fluid rounded-circle mb-3" alt="Rigo Baby" />
-			</p>
-			<div className="alert alert-info">
-				{store.message ? (
-					<span>{store.message}</span>
-				) : (
-					<span className="text-danger">
-						Loading message from the backend (make sure your python 🐍 backend is running)...
-					</span>
-				)}
+		<div style={{ maxWidth: "600px", margin: "auto", padding: "20px", textAlign: "center" }}>
+			<h1>Bienvenido a la Aplicación</h1>
+			<p>Esta es la página pública de bienvenida.</p>
+			<p>Para continuar, por favor, inicia sesión o crea una nueva cuenta.</p>
+			<div style={{ marginTop: "20px" }}>
+				<Link to="/login" style={{ margin: "0 10px", textDecoration: "none", color: "#007BFF" }}>
+					Iniciar Sesión
+				</Link>
+				<Link to="/signup" style={{ margin: "0 10px", textDecoration: "none", color: "#28a745" }}>
+					Registrarse
+				</Link>
 			</div>
 		</div>
 	);
-}; 
+};
